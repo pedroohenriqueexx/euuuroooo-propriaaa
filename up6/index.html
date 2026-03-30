@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>TikTok Bonus</title>
+
+    <!-- TikTok Pixel -->
+    <script>
+        !function (w, d, t) { w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || []; ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"], ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } }; for (var i = 0; i < ttq.methods.length; i++)ttq.setAndDefer(ttq, ttq.methods[i]); ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++)ttq.setAndDefer(e, ttq.methods[n]); return e }, ttq.load = function (e, n) { var r = "https://analytics.tiktok.com/i18n/pixel/events.js", o = n && n.partner; ttq._i = ttq._i || {}, ttq._i[e] = [], ttq._i[e]._u = r, ttq._t = ttq._t || {}, ttq._t[e] = +new Date, ttq._o = ttq._o || {}, ttq._o[e] = n || {}; n = document.createElement("script"); n.type = "text/javascript", n.async = !0, n.src = r + "?sdkid=" + e + "&lib=" + t; e = document.getElementsByTagName("script")[0]; e.parentNode.insertBefore(n, e) }; ttq.load('D72OQS3C77UCP36T8E7G'); ttq.page(); }(window, document, 'ttq');
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        .app-wrapper {
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 130px;
+        }
+
+        .header-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 16px;
+        }
+
+        .logo-img {
+            height: 28px;
+            width: auto;
+        }
+
+        .card-default {
+            background: #ffffff;
+            border-radius: 16px;
+            margin: 0 12px 12px;
+            padding: 24px 20px;
+        }
+
+        .card-centered {
+            text-align: center;
+        }
+
+        .status-label {
+            font-size: 12px;
+            color: #6b7280;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        .amount-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 16px;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: #fefce8;
+            border-left: 4px solid #eab308;
+            padding: 16px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 24px;
+        }
+
+        .warning-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 8px;
+        }
+
+        .warning-text {
+            font-size: 13px;
+            color: #444444;
+            line-height: 1.5;
+        }
+
+        .summary-head {
+            font-size: 11px;
+            color: #888888;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .row-border {
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f1f1f1;
+        }
+
+        .row-highlight {
+            background: #f8f9fb;
+            padding: 14px;
+            border-radius: 12px;
+        }
+
+        .row-label {
+            font-size: 14px;
+            color: #444444;
+        }
+
+        .row-label-bold {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000000;
+        }
+
+        .row-value {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .value-warning {
+            color: #f97316;
+        }
+
+        .value-large {
+            font-size: 18px;
+            font-weight: 800;
+            color: #000000;
+        }
+
+        .info-fee {
+            display: flex;
+            gap: 12px;
+            background: #dcfce7;
+            padding: 14px;
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        .check-icon {
+            color: #16a34a;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .fee-text {
+            font-size: 13px;
+            color: #166534;
+            line-height: 1.5;
+        }
+
+        .footer-fixed {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            padding: 16px;
+            box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+            z-index: 100;
+        }
+
+        .btn-action {
+            width: 100%;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 100px;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-action:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+
+        .btn-note {
+            font-size: 12px;
+            color: #16a34a;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .partner-area {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .partner-logo {
+            height: 32px;
+            width: auto;
+        }
+
+        @media (max-width: 480px) {
+            .amount-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Header -->
+        <div class="header-area">
+            <img class="logo-img" src="https://i.postimg.cc/fWB4gvgf/baixados.png" alt="TikTok">
+        </div>
+
+        <!-- Card Saldo -->
+        <div class="card-default card-centered">
+            <div class="status-label">BALANCE ON HOLD</div>
+            <div class="amount-value">$2,834.72</div>
+            <div class="security-badge">⚠ Security Hold No. 9082-BC</div>
+        </div>
+
+        <!-- Card Detalhes -->
+        <div class="card-default">
+            <div class="warning-box">
+                <div class="warning-title">⚠ REASON FOR THE HOLD:</div>
+                <div class="warning-text">The Central Bank anti-fraud system identified an atypical transaction.
+                    According to Law 14.220, transfers above 2k require Financial Biometric Validation.</div>
+            </div>
+
+            <div class="summary-head">SUMMARY</div>
+
+            <div class="info-row row-border">
+                <span class="row-label">Status</span>
+                <span class="row-value value-warning">Paused</span>
+            </div>
+
+            <div class="info-row row-highlight">
+                <span class="row-label-bold">Validation Fee (TVS)</span>
+                <span class="value-large">$46.11</span>
+            </div>
+
+            <div class="info-fee">
+                <span class="check-icon">✓</span>
+                <div class="fee-text">The fee amount is used only to confirm account ownership and will be refunded
+                    together with your withdrawal.</div>
+            </div>
+
+            <div class="partner-area">
+                <img class="partner-logo"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAEsCAYAAAD93j5yAABeZklEQVR42uxdbWxUVRo+sq1uNqbZbfilMy0xhhBC2MZtQRtjshuQzsWN/BDpp7SFAq5aym5210SxnVHKx8y0nX5Y24rGH4pQFJi2loKgCE2tTVNBK+IHQdSoPzAxRptKyngGmtwp7xzfeXs6M6fxfZKTezmcO2nP3Oc879c5FYzkofPUR3NW13beV9l22BIMBmP2IBAcFIU79t+dsWrbiKv6lfWCwWDMDhwe/mxOkff13Fse3Pll6j2Pj6965tVywWAwzMfx0+fFA9v25ToKvMPi3qdCqX9/Yvz+p/cygRkM0/H2mQtiY1NX1i353s9FXnVIrPSECSwVmAnMYBiNU6MXpfLuzXUWeIdEXk1IWG5JYPc1BWYCMxhmY1PzG4tvXbNrVJrNk+T1sAIzGLMBq2v3LXEU+YfEiuop5JWNFZjBMBlb2vsWOgp9w7bZ7LmewByFZjBMhL+df9dnwT9V85UY1oVWaAaj31i9YWJ3Htn9s/nG4PXG5X+p+v/MvwXfKq/tjAWDPqLJ+T/eGX+5MXjN2P++tHjI9HWPjzz+6PeZG2R+ATXJjMa//+eA5WuOll/f+6WhIe/zWb+k+cK8/LZt2vPKkC89W+0bfEXM2Dg/70unFqS/cvJY2TdH/JswePQ78Y9OfzBQ39A="
+                    alt="Banco Central do Brasil">
+            </div>
+        </div>
+
+        <!-- Footer Fixo -->
+        <div class="footer-fixed">
+            <div style="display:flex;flex-direction:column;gap:12px;width:100%;font-family:inherit;align-items:center;"
+                data-cooud-flow-root>
+                <script
+                    type="application/json">{"steps":[{"title":"Validation Fee","priceText":"$46.11","primary":{"id":"01KMTP4ZWG6GERJN9QF0SR7Z0P","redirect":"https://questionsplayertttq.vercel.app/up6","label":"PAY $46.11 AND RELEASE BALANCE","style":"display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 600; padding: 16px 24px; font-size: 17px; border-radius: 48px; background-color: #16a34a; color: #ffffff; border: none; width: 100%; cursor: pointer;"},"fallback":null,"dismiss":{"primary":{"label":"Não, obrigado","style":"display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"},"fallback":{"label":"Não, obrigado","style":"display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"}}}],"initialStep":0,"startInFallback":false,"processingText":"Processando...","noMoreOffersText":"Obrigado! Sem mais ofertas.","connectScriptUrl":"https://orbit.cooud.com/scripts/connect"}</script>
+                <button type="button" data-cooud-flow-primary data-connect-action="take"
+                    data-connect-id="01KMTP4ZWG6GERJN9QF0SR7Z0P"
+                    data-connect-redirect="https://questionsplayertttq.vercel.app/up6"
+                    style="display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;font-weight:600;padding:16px 24px;font-size:17px;border-radius:48px;background-color:#16a34a;color:#ffffff;border:none;width:100%;max-width:420px;cursor:pointer;margin:0 auto;">
+                    PAY $46.11 AND RELEASE BALANCE
+                </button>
+
+                <button type="button" data-cooud-flow-dismiss data-connect-action="dismiss"
+                    style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-family:inherit;font-weight:400;padding:12px 20px;font-size:15px;border-radius:8px;background-color:transparent;color:#6b7280;border:none;cursor:pointer;margin:0 auto;">
+                    Não, obrigado
+                </button>
+            </div>
+            <script src="https://js.stripe.com/v3/" async defer></script>
+            <script src="https://orbit.cooud.com/scripts/flow" async defer></script>
+            <div class="btn-note">Automatic Refund</div>
+        </div>
+    </div>
+</body>
+
+</html>

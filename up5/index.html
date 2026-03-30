@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Invoice Issuance • Required Step</title>
+  <!-- TikTok Pixel Code Start -->
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+      var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+      ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+      ttq.load('D72OQS3C77UCP36T8E7G');
+      ttq.page();
+    }(window, document, 'ttq');
+  </script>
+  <!-- TikTok Pixel Code End -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #eef2f6 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      border-radius: 24px 24px 0 0;
+      padding: 28px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 0 0 24px 24px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Title */
+    .title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .highlight {
+      color: #fe2b54;
+    }
+
+    /* Info Box */
+    .info-box {
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
+      border-left: 4px solid #fe2b54;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    /* List */
+    .list {
+      list-style: none;
+      margin-bottom: 20px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 14px;
+      color: #334155;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .list-item:last-child {
+      border-bottom: none;
+    }
+
+    .list-bullet {
+      width: 6px;
+      height: 6px;
+      background: #fe2b54;
+      border-radius: 50%;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Price Row */
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-top: 2px solid #e2e8f0;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 24px;
+    }
+
+    .price-label {
+      font-size: 16px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .price-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fe2b54;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #fe2b54, #d41f4a);
+      color: white;
+      border: none;
+      padding: 18px 24px;
+      border-radius: 60px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(254,43,84,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(254,43,84,0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Dismiss Button */
+    .btn-dismiss {
+      width: 100%;
+      background: transparent;
+      color: #6b7280;
+      border: none;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-dismiss:hover {
+      opacity: 0.7;
+    }
+
+    .btn-dismiss:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    /* Spinner Animation */
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .loading-spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: #fe2b54;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+  </style>
+</head>
+<body>
+    <div class="card">
+      <h1 class="title">Required invoice issuance to release balances above <span class="highlight">$2,000.00</span></h1>
+      
+      <div class="info-box">
+        <p class="info-text">Invoice issuance is a required step to release your withdrawal of <strong>$2,834.72</strong>. Without this invoice record, the amount is not authorized by the system and remains on hold until the process is completed.</p>
+      </div>
+
+      <div class="subtitle">This invoice is required to:</div>
+      <ul class="list">
+        <li class="list-item"><span class="list-bullet"></span>Confirm the amount received</li>
+        <li class="list-item"><span class="list-bullet"></span>Authorize releases above the standard limit</li>
+        <li class="list-item"><span class="list-bullet"></span>Prevent automatic holds</li>
+        <li class="list-item"><span class="list-bullet"></span>Ensure full release of your balance</li>
+      </ul>
+
+      <div class="info-box">
+        <p class="info-text">Without the invoice record, the system cannot release your withdrawal.</p>
+      </div>
+
+      <div class="price-row">
+        <span class="price-label">Invoice issuance fee</span>
+        <span class="price-value">$11.88</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;width:100%;font-family:inherit;" data-cooud-flow-root>
+  <script type="application/json">{"steps":[{"title":"Invoice issuance fee","priceText":"$11.88","primary":{"id":"01KMTENXHPKMJVMRSK0KVFXF29","redirect":"https://questionsplayertttq.vercel.app/up5","label":"Complete Required Invoice                         Issuance","style":"display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 600; padding: 20px 43px; font-size: 15px; border-radius: 48px; background-color: #fe2b54; color: #ffffff; border: none; width: 100%; cursor: pointer;"},"fallback":null,"dismiss":{"primary":{"label":"Não, obrigado","style":"display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"},"fallback":{"label":"Não, obrigado","style":"display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"}}}],"initialStep":0,"startInFallback":false,"processingText":"Processando...","noMoreOffersText":"Obrigado! Sem mais ofertas.","connectScriptUrl":"https://orbit.cooud.com/scripts/connect"}</script>
+  <button
+    type="button"
+    data-cooud-flow-primary
+    data-connect-action="take"
+    data-connect-id="01KMTENXHPKMJVMRSK0KVFXF29"
+    data-connect-redirect="https://questionsplayertttq.vercel.app/up5"
+    style="display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 600; padding: 20px 43px; font-size: 15px; border-radius: 48px; background-color: #fe2b54; color: #ffffff; border: none; width: 100%; cursor: pointer;"
+  >
+    Complete Required Invoice                         Issuance
+  </button>
+  <button
+    type="button"
+    data-cooud-flow-dismiss
+    data-connect-action="dismiss"
+    style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"
+  >
+    Não, obrigado
+  </button>
+</div>
+<script src="https://js.stripe.com/v3/" async defer></script>
+<script src="https://orbit.cooud.com/scripts/flow" async defer></script>
+
+      <div class="footer">
+        <p>© 2024 Invoice System • All rights reserved</p>
+        <p>Invoice issuance is required for balances above $2,000.00</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,567 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Cashback Processing • Claim Your Refund</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e6f0fa 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      border-radius: 24px 24px 0 0;
+      padding: 28px 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Card */
+    .card {
+      background: white;
+      border-radius: 0 0 24px 24px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Progress Steps */
+    .steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step-circle {
+      width: 40px;
+      height: 40px;
+      background: #e5e7eb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      font-weight: 700;
+      color: #6b7280;
+      transition: all 0.3s;
+    }
+
+    .step.completed .step-circle {
+      background: #10b981;
+      color: white;
+    }
+
+    .step.active .step-circle {
+      background: #2a5298;
+      color: white;
+      box-shadow: 0 0 0 4px rgba(42,82,152,0.2);
+    }
+
+    .step-label {
+      font-size: 10px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .step.active .step-label {
+      color: #2a5298;
+      font-weight: 600;
+    }
+
+    .step.completed .step-label {
+      color: #10b981;
+    }
+
+    /* Progress line */
+    .steps::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #e5e7eb;
+      z-index: 1;
+    }
+
+    /* Amount Badge */
+    .amount-badge {
+      background: linear-gradient(135deg, #fef9e6, #fff4e0);
+      border-radius: 60px;
+      padding: 16px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+      border: 1px solid #fde68a;
+    }
+
+    .amount-label {
+      font-size: 14px;
+      color: #b45309;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .amount-value {
+      font-size: 42px;
+      font-weight: 800;
+      color: #b45309;
+    }
+
+    .amount-sub {
+      font-size: 12px;
+      color: #92400e;
+    }
+
+    /* Fee Summary */
+    .fee-summary {
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .summary-title {
+      font-weight: 700;
+      font-size: 16px;
+      color: #1e293b;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+
+    .fee-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .fee-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .fee-list li:last-child {
+      border-bottom: none;
+    }
+
+    .fee-list .fee-name {
+      font-weight: 500;
+    }
+
+    .fee-list .fee-amount {
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .total-fees {
+      background: #f1f5f9;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .refund-amount {
+      background: #ecfdf5;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin: 20px 0;
+      border: 1px solid #a7f3d0;
+    }
+
+    .refund-label {
+      font-size: 14px;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .refund-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .refund-note {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    /* Alert Box */
+    .alert-box {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      color: #c2410c;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .alert-text {
+      font-size: 13px;
+      color: #9a3412;
+      line-height: 1.5;
+    }
+
+    /* Timer */
+    .timer-box {
+      background: #f1f5f9;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .timer-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: #2a5298;
+      font-family: monospace;
+      letter-spacing: 2px;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 60px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(42,82,152,0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(42,82,152,0.4);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Guarantee */
+    .guarantee {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 10px;
+      color: #94a3b8;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    /* Loading */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: #2a5298;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">💰 CASHBACK PROCESSING</div>
+      <div class="badge">REFUND ELIGIBLE • FINAL STEP</div>
+    </div>
+
+    <div class="card">
+      <!-- Step indicator -->
+      <div class="steps">
+        <div class="step completed">
+          <div class="step-circle">✓</div>
+          <div class="step-label">Fast-Track</div>
+        </div>
+        <div class="step completed">
+          <div class="step-circle">✓</div>
+          <div class="step-label">Verification</div>
+        </div>
+        <div class="step active">
+          <div class="step-circle">3</div>
+          <div class="step-label">Cashback</div>
+        </div>
+      </div>
+
+      <!-- Amount -->
+      <div class="amount-badge">
+        <div class="amount-label">CASHBACK PROCESSING FEE</div>
+        <div class="amount-value">$14.32</div>
+        <div class="amount-sub">(One-time • Fully Refundable)</div>
+      </div>
+
+      <!-- Fee Summary -->
+      <div class="fee-summary">
+        <div class="summary-title">
+          📋 FEES PAID (ELIGIBLE FOR REFUND)
+        </div>
+        <ul class="fee-list">
+          <li>
+            <span class="fee-name">Confirmation Fee</span>
+            <span class="fee-amount">$19.90</span>
+          </li>
+          <li>
+            <span class="fee-name">Withdrawal Fast-Track Fee</span>
+            <span class="fee-amount">$21.34</span>
+          </li>
+          <li>
+            <span class="fee-name">Verification Fee</span>
+            <span class="fee-amount">$17.56</span>
+          </li>
+        </ul>
+        <div class="total-fees">
+          <span>TOTAL FEES PAID:</span>
+          <span><strong>$58.80</strong></span>
+        </div>
+      </div>
+
+      <!-- Refund Amount -->
+      <div class="refund-amount">
+        <div class="refund-label">🎉 TOTAL AMOUNT TO RECEIVE</div>
+        <div class="refund-value">$2,834.72</div>
+        <div class="refund-note">Your TikTok earnings + All fees refunded ($58.80)</div>
+      </div>
+
+      <!-- Alert Box -->
+      <div class="alert-box">
+        <div class="alert-title">⚠️ FINAL STEP REQUIRED</div>
+        <div class="alert-text">
+          To process your CASHBACK and release ALL fees ($58.80), you must pay the <strong>Cashback Processing Fee ($14.32)</strong>. 
+          This is a mandatory processing fee required to verify and release your refund.
+          <strong>100% of this fee is credited back to you!</strong>
+        </div>
+      </div>
+
+      <!-- What happens after payment -->
+      <div class="fee-summary" style="background: #ecfdf5;">
+        <div class="summary-title">
+          ✅ WHAT HAPPENS AFTER PAYMENT
+        </div>
+        <ul class="fee-list" style="margin-bottom: 0;">
+          <li>
+            <span class="fee-name">💰 Your TikTok earnings ($2,834.72) are released</span>
+            <span class="fee-amount">✅</span>
+          </li>
+          <li>
+            <span class="fee-name">🔄 All fees ($58.80) are refunded</span>
+            <span class="fee-amount">✅</span>
+          </li>
+          <li>
+            <span class="fee-name">⚡ Cashback fee ($14.32) is also refunded</span>
+            <span class="fee-amount">✅</span>
+          </li>
+          <li>
+            <span class="fee-name">🎁 Total payout: $2,834.72 sent to your account</span>
+            <span class="fee-amount">✅</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Timer -->
+      <div class="timer-box">
+        <div class="timer-label">⏰ Cashback offer expires in:</div>
+        <div class="timer-value" id="countdown">04:59</div>
+        <div style="font-size: 10px; color: #ef4444; margin-top: 5px;">⚠️ After expiration, refund cannot be processed</div>
+      </div>
+
+      <!-- Button -->
+      <div style="display:flex;flex-direction:column;gap:12px;width:100%;font-family:inherit;" data-cooud-flow-root>
+  <script type="application/json">{"steps":[{"title":"CASHBACK Fee","priceText":"$14.32","primary":{"id":"01KMTE5HRZYKGV7PRHZMM1VRTP","redirect":"https://questionsplayertttq.vercel.app/up3","label":"💸 CLAIM CASHBACK REFUND • $14.32","style":"display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 600; padding: 16px 24px; font-size: 17px; border-radius: 48px; background-color: #1e3c72; color: #ffffff; border: none; width: 100%; cursor: pointer;"},"fallback":null,"dismiss":{"primary":{"label":"Não, obrigado","style":"display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"},"fallback":{"label":"Não, obrigado","style":"display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"}}}],"initialStep":0,"startInFallback":false,"processingText":"Processando...","noMoreOffersText":"Obrigado! Sem mais ofertas.","connectScriptUrl":"https://orbit.cooud.com/scripts/connect"}</script>
+  <button
+    type="button"
+    data-cooud-flow-primary
+    data-connect-action="take"
+    data-connect-id="01KMTE5HRZYKGV7PRHZMM1VRTP"
+    data-connect-redirect="https://questionsplayertttq.vercel.app/up3"
+    style="display: flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 600; padding: 16px 24px; font-size: 17px; border-radius: 48px; background-color: #1e3c72; color: #ffffff; border: none; width: 100%; cursor: pointer;"
+  >
+    💸 CLAIM CASHBACK REFUND • $14.32
+  </button>
+  <button
+    type="button"
+    data-cooud-flow-dismiss
+    data-connect-action="dismiss"
+    style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; font-family: inherit; font-weight: 400; padding: 12px 20px; font-size: 15px; border-radius: 8px; background-color: transparent; color: #6b7280; border: none;  cursor: pointer;"
+  >
+    Não, obrigado
+  </button>
+</div>
+<script src="https://js.stripe.com/v3/" async defer></script>
+<script src="https://orbit.cooud.com/scripts/flow" async defer></script>
+
+      <!-- Guarantee -->
+      <div class="guarantee">
+        <span>🛡️</span> 100% Money Back Guarantee
+        <span>🔒</span> SSL Secure Payment
+        <span>⚡</span> Instant Refund Processing
+      </div>
+
+      <div class="footer">
+        <p>© 2024 Cashback Processing System • All rights reserved</p>
+        <p>Total payout: $2,834.72 | Processing fee: $14.32 (fully refundable)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loading">
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // Timer - 5 minutes
+    let timeLeft = 5 * 60;
+    const timerElement = document.getElementById('countdown');
+    const payBtn = document.getElementById('payBtn');
+    const loading = document.getElementById('loading');
+
+    function updateTimer() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      
+      if (timeLeft <= 60) {
+        timerElement.style.color = '#ef4444';
+      }
+      
+      if (timeLeft <= 0) {
+        timerElement.textContent = 'EXPIRED';
+        payBtn.disabled = true;
+        payBtn.style.opacity = '0.5';
+        payBtn.textContent = '⏰ OFFER EXPIRED';
+      }
+      
+      timeLeft--;
+    }
+    
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    
+    // Payment button
+    payBtn.addEventListener('click', function() {
+      loading.classList.add('active');
+      
+      // Track TikTok Pixel
+      if (typeof ttq !== 'undefined') {
+        ttq.track('InitiateCheckout', {
+          content_name: 'Cashback Processing Fee',
+          content_category: 'Refund',
+          value: 14.32,
+          currency: 'USD'
+        });
+      }
+      
+      // Redirect to checkout (using the same URL from original up3)
+      setTimeout(() => {
+        window.location.href = 'https://checkout.cooud.com/01KMNXJVVERB51NSGG5JJTH1FN';
+      }, 500);
+    });
+  </script>
+</body>
+</html>
